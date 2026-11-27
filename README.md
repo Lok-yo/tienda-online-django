@@ -23,7 +23,47 @@ Proyecto de **Desarrollo Web Integral (DWI)** — **IDGS 9-2 (UTSLRC)**
 
 ## Instrucciones de Instalación y Ejecución
 
-### 1. Backend (Django + MySQL + JWT + SOAP)
+### Opción A: Ejecución Orquestada con Docker Compose (Recomendado — Unidad 4)
+
+Levanta los **3 contenedores** (`db` MySQL 8 con volumen persistente, `backend` Django + DRF + Swagger y `frontend` React + Vite) conectados mediante una red interna privada (`red-tienda`) con un solo comando:
+
+```bash
+# 1. Clonar el repositorio y entrar a la carpeta del proyecto
+git clone https://github.com/Lok-yo/tienda-online-django.git
+cd tienda-online-django
+
+# 2. Copiar el archivo de variables de entorno (puedes ajustar las contraseñas en .env)
+cp .env.example .env
+
+# 3. Construir las imágenes y levantar los 3 contenedores en segundo plano
+docker compose up --build -d
+
+# 4. Verificar que los 3 contenedores estén en estado "Up"
+docker ps
+```
+
+Una vez levantados:
+- **Frontend (React + Vite):** [http://localhost:5173](http://localhost:5173)
+- **Backend API (Swagger UI):** [http://localhost:8000](http://localhost:8000) (o [http://localhost:8000/swagger/](http://localhost:8000/swagger/))
+- **Base de Datos (MySQL 8):** servicio interno `db:3306` (expuesto en el host en el puerto configurado en `DB_HOST_PORT`, por defecto `3307`)
+
+Para apagar los contenedores **sin perder los datos** (gracias al volumen nombrado `mysql_data`):
+
+```bash
+docker compose down
+```
+
+Para volver a encenderlos y comprobar la persistencia de datos:
+
+```bash
+docker compose up -d
+```
+
+---
+
+### Opción B: Ejecución Local (sin Docker)
+
+#### 1. Backend (Django + MySQL + JWT + SOAP)
 
 ```bash
 # 1. Crear y activar entorno virtual

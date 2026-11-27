@@ -37,6 +37,7 @@ media/
 .idea/
 .vscode/
 screenshots/
+capturas/
 docs/
 *.pdf
 *.docx

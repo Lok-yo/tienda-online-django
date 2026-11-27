@@ -33,6 +33,11 @@ schema_view = get_schema_view(
 )
 
 urlpatterns = [
+    path(
+        "",
+        schema_view.with_ui("swagger", cache_timeout=0),
+        name="schema-swagger-root",
+    ),
     path("admin/", admin.site.urls),
     path(
         "swagger/",
